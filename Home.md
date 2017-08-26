@@ -6,13 +6,13 @@ GRB Afterglow Lightcurve Calculator (GALC) is some code using the method outline
 - The so-called "gaussian" and "structured" fireballs outlined in Rossi.
 - Fireballs of arbitrary energy and Lorentz distributions as functions of theta, which are read in from CSV files.
 
-Every lightcurve is calculated in an instance of a `galc.Lightcurve()` object.This object has a function, `time_evolve`, which iterates through each timestep in the observer's frame, and calculates the following quantities:
+Every lightcurve is calculated in an instance of a `galc.Lightcurve()` object.  This object has a function, `time_evolve`, which iterates through each timestep in the observer's frame, and calculates the following quantities (using `Lightcurve.update_EATS_arr()`):
 
 - The coordinates of the equal arrival time surface (EATS)
 - The Lorentz factors, magnetic field, and frequencies across that surface
 - The intensities and resulting luminosities of those frequencies.
 
-In addition, there are several time-independent quantities which are calculated before the main time evolution.  These are calculated on a grid of the radius and theta coordinates and include:
+In addition, there are several time-independent quantities which are calculated before the main time evolution (in `Lightcurve.make_time_independent_arr()`).  These are calculated on a grid of the radius and theta coordinates and include:
 - The radius and theta coordinates of the fireball in its own center-of-mass frame.
 - The distributions of energy and Lorentz factor as functions of theta.
 - The Lorentz factor of the shock, the fraction of mass swept up at a given radius, and the laboratory time of each (r, th) bin.
