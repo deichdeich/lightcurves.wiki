@@ -102,7 +102,7 @@ parameters required to calculate the structured and gaussian jets as specified i
 
 ## `time_evolve` parameters
 
-To time evolve the object, you call the Lightcurve.time_evolve() function.  This takes two parameters, **start_time** and **end_time**, which are the log of the start and end of the integration, in days.  `time_evolve()` outputs the actual lightcurve luminosity data
+To time evolve the object, you call the `Lightcurve.time_evolve()` function.  This takes two parameters, **start_time** and **end_time**, which are the log of the start and end of the integration, in days.  `time_evolve()` outputs the actual lightcurve luminosity data
 
 ## converting between units and plotting
 
