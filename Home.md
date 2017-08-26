@@ -69,7 +69,7 @@ Type of jet to be simulated.  Options include:
 
 - `homogenous`: a spherically symmetric jet with simple, constant E_iso and `G_0`
 - `gaussian` and `structured`: analytical energy and lorentz distributions, specified in Rossi.
-- `numerical`: If you specify an arbitrary energy distribution file, you MUST also set the `jet_type` to numerical.
+- `numerical`: If you specify an arbitrary energy distribution file, you MUST also set the `jet_type` to `numerical`.
 
 **theta_j**: _float, default: 90_
 
