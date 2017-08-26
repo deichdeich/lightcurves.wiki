@@ -1,7 +1,12 @@
 # galc.py documentation
 
 ## overview
-Every lightcurve is calculated in an instance of a `galc.Lightcurve()` object.  This object has a function, `time_evolve`, which iterates through each timestep in the observer's frame, and calculates the following quantities:
+GRB Afterglow Lightcurve Calculator (GALC) is some code using the method outlined in [Rossi et al. 2004](https://arxiv.org/pdf/astro-ph/0401124.pdf).  It calculates the afterglow lightcurve of GRB's of various initial conditions:
+- A simple homogenous fireball with constant isotropic energy and initial lorentz factor across its face
+- The so-called "gaussian" and "structured" fireballs outlined in Rossi.
+- Fireballs of arbitrary energy and Lorentz distributions as functions of theta, which are read in from CSV files.
+
+Every lightcurve is calculated in an instance of a `galc.Lightcurve()` object.This object has a function, `time_evolve`, which iterates through each timestep in the observer's frame, and calculates the following quantities:
 
 - The coordinates of the equal arrival time surface (EATS)
 - The Lorentz factors, magnetic field, and frequencies across that surface
@@ -13,3 +18,84 @@ In addition, there are several time-independent quantities which are calculated 
 - The Lorentz factor of the shock, the fraction of mass swept up at a given radius, and the laboratory time of each (r, th) bin.
 
 The code then outputs luminosity data in units of erg/s for a given frequency in one column, and time in seconds in the other.  Outside the Lightcurve object are functions to convert the data to flux/day, and to plot the data with `matplotlib`.
+
+## initialization parameters
+A `Lightcurve` object is initialized with the following parameters:
+
+### simulation parameters
+**n_theta**: _int_
+
+the number of theta bins.  
+
+**n_phi**: _int_
+
+the number of phi bins. 
+
+**dt**: _float, default: 0.1_
+
+the log timestep.  The observer time steps are determined by doing 10**(np.arange(start, end, dt)). 
+
+**radius_range**: _tuple, default: (5.0, 20.0)_
+
+the log of the start and end radii of the fireball in cm.  The radius is determined like above with 10**(np.arange(start, end, dr))
+
+**dr**: _float, default: 0.1_
+
+the log step between radii.
+
+
+### physical parameters
+**nu_obs**: _float, default: 7e14_
+
+the observed frequency, in Hz
+
+**E_iso**: _float_
+
+isotropic equivalent energy for a homogenous fireball.
+
+**G_0**: _float_ 
+
+initial lorentz factor for a homogenous fireball.
+
+**energy_distribution**, **lorentz_distribution**: _csv_
+
+In order to read the energy and Lorentz distributions from a file, you specify in these parameters the paths to the two distributions.  If these are specified, the `E_iso` and `G_0` parameters are ignored.  The data in these files must be in two columns, the first specifying theta (in radians) and the second specifying energy or Lorentz distribution.  If you specify an arbitrary energy and Lorentz distribution, you MUST also specify `jet_type` below.
+
+It does not matter if `n_theta` specified above matches the number of rows in these distributions.  The distributions are just used to generate interpolation functions, so the code always generates `n_theta` theta bins.
+
+**jet_type**: _str, default: homogenous_
+
+Type of jet to be simulated.  Options include:
+'homogenous': a spherically symmetric jet with simple, constant E_iso and `G_0`
+'gaussian' and 'structured': analytical energy and lorentz distributions, specified in Rossi.
+'numerical': If you specify an arbitrary energy distribution file, you MUST also set the `jet_type` to numerical.
+
+**theta_j**: _float, default: 90_
+
+the jet opening angle, in degrees.
+
+**theta_obs**: _float, default:0_
+
+the observer angle, in degrees.
+
+**n_ism**: _float, default: 0.1_
+
+the interstellar medium number density, in cm^-3.
+
+**ee**: _float, default: 0.001_
+
+the electric field equipartition number
+
+**eB**: _float, default: 0.005_
+
+the magnetic field equipartition number
+
+**pel**: _float, default: 2.5_
+
+The electron acceleration slope
+
+**a_e, b_e, a_G, b_G, theta_c**: _floats, defaults: 2, 1, 1, 1, 90_
+
+parameters required to calculate the structured and gaussian jets as specified in Rossi.  Ignored if `jet_type` isn't structured or gaussian.
+
+
