@@ -143,6 +143,6 @@ The redshift of the GRB.
 
 If left blank, the function will make its own plotting axis.  Otherwise, you can pass it your own axis on which you plot other things.
 
-** **kwargs **:
+****kwargs**:
 
 Any `matplotlib` aesthetic parameters you want (linewidth, color, marker, etc...).
