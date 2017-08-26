@@ -99,3 +99,50 @@ The electron acceleration slope
 parameters required to calculate the structured and gaussian jets as specified in Rossi.  Ignored if `jet_type` isn't structured or gaussian.
 
 
+## `time_evolve` parameters
+
+To time evolve the object, you call the Lightcurve.time_evolve() function.  This takes two parameters, **start_time** and **end_time**, which are the log of the start and end of the integration, in days.  `time_evolve()` outputs the actual lightcurve luminosity data
+
+## converting between units and plotting
+
+When you have your data, there are two functions for converting the data to other units.
+
+### `get_Jy_flux(data, z)`
+This function converts the luminosity output into Jy flux.  It takes the parameters:
+
+**data**: _arr_ 
+
+This is just the second column of the output from `time_evolve`.
+
+**z**: _float_
+
+This is the redshift of the GRB.
+
+### `get_AB_from_Jy(jy_data)`
+
+**jy_data**: _arr_
+
+This is the output of `get_Jy_flux()`
+
+### `plot_curve(data, units, z, ax, **kwargs)`
+This function will convert the data itself and return a `matplotlib` plot of the lightcurve, in either Jy or AB units.
+
+**data**: _arr_
+
+This is the full 2-column output array from `time_evolve`.
+
+**units**: _str_
+
+Either 'Jy' or 'AB'.  Leaving this argument blank will plot it in erg/s/Hz.
+
+**z**: _float_
+
+The redshift of the GRB.
+
+**ax**: _matplotlib object_
+
+If left blank, the function will make its own plotting axis.  Otherwise, you can pass it your own axis on which you plot other things.
+
+** **kwargs **:
+
+Any `matplotlib` aesthetic parameters you want (linewidth, color, marker, etc...).
