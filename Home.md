@@ -114,6 +114,8 @@ and do some analysis before deciding you want to look at the same object from an
 
 and rerun the analysis.  Similarly for `set_E_iso`, `set_nu_obs`, `set_G_0`, `set_n_ism`, etc...
 
+There is an example of this in `galc_examples.ipynb` in this GitHub repository.
+
 
 ## `time_evolve` parameters
 
