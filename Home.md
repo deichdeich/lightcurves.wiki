@@ -109,6 +109,7 @@ Note: there exist `set_parameter` functions to dynamically change any of the abo
                             theta_obs = 0.)
 
 and do some analysis before deciding you want to look at the same object from another angle.  Then you would just do
+
     grblc.set_theta_obs(45.)
 
 and rerun the analysis.  Similarly for `set_E_iso`, `set_nu_obs`, `set_G_0`, `set_n_ism`, etc...
