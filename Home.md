@@ -59,7 +59,7 @@ the observed frequency, in Hz
 
 3. A numpy array with the energy- or lorentz-factor-vs-theta data.
 
-The data in these files or arrays must be in two columns, the first specifying theta (in radians) and the second specifying energy or Lorentz distribution.  If you specify an arbitrary energy and Lorentz distribution, you MUST also specify `jet_type` below.
+The data in these files or arrays must be in two columns, the first specifying theta (in radians) and the second specifying energy or Lorentz distribution.  If you specify an arbitrary energy and Lorentz distribution, you MUST also specify `jet_type = 'numerical'` below.
 
 It does not matter if `n_theta` specified above matches the number of rows in these distributions.  The distributions are just used to generate interpolation functions, so the code always generates `n_theta` theta bins.
 
