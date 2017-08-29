@@ -45,7 +45,7 @@ the log step between radii.
 
 
 ### physical parameters
-**nu_obs**: _float, default: 7e14_
+**nu_obs**: _float_
 
 the observed frequency, in Hz
 
