@@ -49,19 +49,20 @@ the log step between radii.
 
 the observed frequency, in Hz
 
-**E_iso**: _float_
+**E_iso**, **G_0**: _float_, _str_, _numpy.ndarray_
 
-isotropic equivalent energy for a homogenous fireball.
+`E_iso` and `G_0` can be either:
 
-**G_0**: _float_ 
+1. A float specifying the isotropic equivalent energy and initial lorentz factor of the fireball for a homogenous, gaussian or structured case,
 
-initial lorentz factor for a homogenous fireball.
+2. A string specifying the path to a data file containing the energy- or lorentz-factor-vs-time data.
 
-**energy_distribution**, **lorentz_distribution**: _csv_
+3. A numpy array with this information.
 
-In order to read the energy and Lorentz distributions from a file, you specify in these parameters the paths to the two distributions.  If these are specified, the `E_iso` and `G_0` parameters are ignored.  The data in these files must be in two columns, the first specifying theta (in radians) and the second specifying energy or Lorentz distribution.  If you specify an arbitrary energy and Lorentz distribution, you MUST also specify `jet_type` below.
+The data in these files or arrays must be in two columns, the first specifying theta (in radians) and the second specifying energy or Lorentz distribution.  If you specify an arbitrary energy and Lorentz distribution, you MUST also specify `jet_type` below.
 
 It does not matter if `n_theta` specified above matches the number of rows in these distributions.  The distributions are just used to generate interpolation functions, so the code always generates `n_theta` theta bins.
+
 
 **jet_type**: _str, default: homogenous_
 
@@ -98,6 +99,15 @@ The electron acceleration slope
 **a_e, b_e, a_G, b_G, theta_c**: _floats, defaults: 2, 1, 1, 1, 90_
 
 parameters required to calculate the structured and gaussian jets as specified in Rossi.  Ignored if `jet_type` isn't structured or gaussian.
+
+Note: there exist `set_parameter` functions to dynamically change any of the above parameters.  For example, say you define the following lightcurve object:
+
+    grblc = galc.Lightcurve(n_theta = 500, n_phi = 500, E_iso = 1e52, G_0 = 1e4, theta_obs = 0.)
+
+and do some analysis before deciding you want to look at the same object from another angle.  Then you would just do
+    grblc.set_theta_obs(45.)
+
+and rerun the analysis.  Similarly for `set_E_iso`, `set_nu_obs`, `set_G_0`, `set_n_ism`, etc...
 
 
 ## `time_evolve` parameters
