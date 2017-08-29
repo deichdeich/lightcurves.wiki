@@ -102,7 +102,11 @@ parameters required to calculate the structured and gaussian jets as specified i
 
 Note: there exist `set_parameter` functions to dynamically change any of the above parameters.  For example, say you define the following lightcurve object:
 
-    grblc = galc.Lightcurve(n_theta = 500, n_phi = 500, E_iso = 1e52, G_0 = 1e4, theta_obs = 0.)
+    grblc = galc.Lightcurve(n_theta = 500,
+                            n_phi = 500,
+                            E_iso = 1e52,
+                            G_0 = 1e4,
+                            theta_obs = 0.)
 
 and do some analysis before deciding you want to look at the same object from another angle.  Then you would just do
     grblc.set_theta_obs(45.)
